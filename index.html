@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đếm ngược 13/03/2026 - Flip Style White</title>
+    <style>
+      /* --- CẤU HÌNH CƠ BẢN --- */
+      :root {
+        --bg-color: #050505;
+        --card-bg: #1e1e1e;
+        --text-color: #ffffff;
+        --accent-color: #ffffff;
+        --font-family: "Courier New", Courier, monospace;
+        --flip-duration: 0.6s;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: var(--bg-color);
+        background-image: radial-gradient(
+          circle at 50% 50%,
+          #1a1a1a 0%,
+          #000000 100%
+        );
+        color: var(--text-color);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        font-family: "Segoe UI", sans-serif;
+        overflow: hidden;
+      }
+
+      /* --- HIỆU ỨNG XUẤT HIỆN DẦN DẦN (STAGGERED ENTRANCE) --- */
+      .entrance-anim {
+        opacity: 0;
+        transform: translateY(40px);
+        animation: fadeInSlideUp 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      @keyframes fadeInSlideUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Thứ tự xuất hiện dần dần */
+      .title-container {
+        animation-delay: 0.2s;
+      }
+      .unit-days {
+        animation-delay: 0.5s;
+      }
+      .unit-hours {
+        animation-delay: 0.7s;
+      }
+      .unit-minutes {
+        animation-delay: 0.9s;
+      }
+      .unit-seconds {
+        animation-delay: 1.1s;
+      }
+
+      /* --- TIÊU ĐỀ --- */
+      .title-container {
+        text-align: center;
+        margin-bottom: 50px;
+        z-index: 10;
+      }
+
+      h1 {
+        font-size: 1.2rem;
+        text-transform: uppercase;
+        letter-spacing: 0.3em;
+        color: #666;
+        margin-bottom: 10px;
+      }
+
+      h2 {
+        font-size: 2.5rem;
+        margin: 0;
+        letter-spacing: 2px;
+        font-weight: 300;
+      }
+
+      /* --- CONTAINER ĐỒNG HỒ --- */
+      .flip-clock {
+        display: flex;
+        gap: 20px;
+        perspective: 1000px;
+      }
+
+      .flip-unit-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .flip-label {
+        margin-top: 20px;
+        font-size: 0.75rem;
+        color: #555;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+
+      /* --- THẺ LẬT (CARD) --- */
+      .flip-card {
+        position: relative;
+        display: inline-flex;
+        flex-direction: column;
+        font-size: 5rem;
+        font-weight: bold;
+        color: var(--accent-color);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.9);
+        border-radius: 6px;
+        font-family: var(--font-family);
+      }
+
+      .top,
+      .bottom,
+      .top-flip,
+      .bottom-flip {
+        height: 0.75em;
+        line-height: 1;
+        padding: 0.25em 0.25em;
+        min-width: 1.6em;
+        text-align: center;
+        background-color: var(--card-bg);
+        overflow: hidden;
+      }
+
+      .top,
+      .top-flip {
+        border-top-left-radius: 6px;
+        border-top-right-radius: 6px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.4);
+        color: #eee;
+      }
+
+      .bottom,
+      .bottom-flip {
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        border-bottom-left-radius: 6px;
+        border-bottom-right-radius: 6px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        margin-top: -1px;
+      }
+
+      .top-flip,
+      .bottom-flip {
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: 50%;
+        backface-visibility: hidden;
+        transform-style: preserve-3d;
+      }
+
+      .top-flip {
+        top: 0;
+        transform-origin: bottom;
+      }
+
+      .bottom-flip {
+        bottom: 0;
+        transform-origin: top;
+      }
+
+      /* --- ANIMATION LẬT --- */
+      .flip-card.flipping .top-flip {
+        animation: flip-top var(--flip-duration) ease-in forwards;
+        z-index: 2;
+      }
+
+      .flip-card.flipping .bottom-flip {
+        animation: flip-bottom var(--flip-duration) ease-out forwards;
+        z-index: 1;
+      }
+
+      @keyframes flip-top {
+        100% {
+          transform: rotateX(-90deg);
+        }
+      }
+
+      @keyframes flip-bottom {
+        0% {
+          transform: rotateX(90deg);
+        }
+        100% {
+          transform: rotateX(0deg);
+        }
+      }
+
+      /* --- RESPONSIVE --- */
+      @media (max-width: 768px) {
+        .flip-clock {
+          gap: 10px;
+          transform: scale(0.7);
+        }
+        h2 {
+          font-size: 1.8rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .flip-clock {
+          transform: scale(0.5);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="title-container entrance-anim">
+      <h1>Đếm ngược đến ngày</h1>
+      <h2>13 . 03 . 2026</h2>
+    </div>
+
+    <div class="flip-clock">
+      <!-- NGÀY -->
+      <div class="flip-unit-container entrance-anim unit-days">
+        <div class="flip-card" data-days>
+          <div class="top">00</div>
+          <div class="bottom">00</div>
+        </div>
+        <div class="flip-label">Ngày</div>
+      </div>
+
+      <!-- GIỜ -->
+      <div class="flip-unit-container entrance-anim unit-hours">
+        <div class="flip-card" data-hours>
+          <div class="top">00</div>
+          <div class="bottom">00</div>
+        </div>
+        <div class="flip-label">Giờ</div>
+      </div>
+
+      <!-- PHÚT -->
+      <div class="flip-unit-container entrance-anim unit-minutes">
+        <div class="flip-card" data-minutes>
+          <div class="top">00</div>
+          <div class="bottom">00</div>
+        </div>
+        <div class="flip-label">Phút</div>
+      </div>
+
+      <!-- GIÂY -->
+      <div class="flip-unit-container entrance-anim unit-seconds">
+        <div class="flip-card" data-seconds>
+          <div class="top">00</div>
+          <div class="bottom">00</div>
+        </div>
+        <div class="flip-label">Giây</div>
+      </div>
+    </div>
+
+    <script>
+      const targetDate = new Date("March 13, 2026 00:00:00").getTime();
+
+      function pad(num) {
+        return num < 10 ? "0" + num : num;
+      }
+
+      function flip(flipCard, newValue) {
+        const top = flipCard.querySelector(".top");
+        const bottom = flipCard.querySelector(".bottom");
+        const startValue = top.innerText;
+
+        if (newValue == startValue) return;
+
+        const topFlip = document.createElement("div");
+        topFlip.classList.add("top-flip");
+        topFlip.innerText = startValue;
+
+        const bottomFlip = document.createElement("div");
+        bottomFlip.classList.add("bottom-flip");
+        bottomFlip.innerText = newValue;
+
+        topFlip.addEventListener("animationstart", () => {
+          top.innerText = newValue;
+        });
+
+        topFlip.addEventListener("animationend", () => {
+          topFlip.remove();
+        });
+
+        bottomFlip.addEventListener("animationend", () => {
+          bottom.innerText = newValue;
+          bottomFlip.remove();
+          flipCard.classList.remove("flipping");
+        });
+
+        flipCard.appendChild(topFlip);
+        flipCard.appendChild(bottomFlip);
+        flipCard.classList.add("flipping");
+      }
+
+      function updateClock() {
+        const now = new Date().getTime();
+        const distance = targetDate - now;
+
+        if (distance < 0) return;
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor(
+          (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+        );
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        flip(document.querySelector("[data-days]"), pad(days));
+        flip(document.querySelector("[data-hours]"), pad(hours));
+        flip(document.querySelector("[data-minutes]"), pad(minutes));
+        flip(document.querySelector("[data-seconds]"), pad(seconds));
+      }
+
+      updateClock();
+      setInterval(updateClock, 1000);
+    </script>
+  </body>
+</html>
