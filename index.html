@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Đếm ngược 13/03/2026 - Flip Style White</title>
+    <title>Đếm ngược 6/03/2026 - Flip Style White</title>
     <style>
       /* --- CẤU HÌNH CƠ BẢN --- */
       :root {
@@ -224,7 +224,7 @@
   <body>
     <div class="title-container entrance-anim">
       <h1>Đếm ngược đến ngày</h1>
-      <h2>13 . 03 . 2026</h2>
+      <h2>06 . 03 . 2026</h2>
     </div>
 
     <div class="flip-clock">
@@ -266,7 +266,7 @@
     </div>
 
     <script>
-      const targetDate = new Date("March 13, 2026 00:00:00").getTime();
+      const targetDate = new Date("March 6, 2026 00:00:00").getTime();
 
       function pad(num) {
         return num < 10 ? "0" + num : num;
@@ -314,7 +314,7 @@
 
         const days = Math.floor(distance / (1000 * 60 * 60 * 24));
         const hours = Math.floor(
-          (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+          (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
         );
         const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
         const seconds = Math.floor((distance % (1000 * 60)) / 1000);
